@@ -1,0 +1,17 @@
+[
+  {
+    "sha": "abcdef1234567890abcdef1234567890abcdef12",
+    "html_url": "https://github.com/octo/alpha/commit/abcdef1",
+    "commit": {
+      "message": "Add login flow\n\nLonger body that should not be returned.",
+      "author": { "name": "Octo Cat", "date": "2026-11-29T09:30:00Z" }
+    },
+    "author": { "login": "octo" }
+  },
+  {
+    "sha": "1234567abcdef1234567abcdef1234567abcdef1",
+    "html_url": "https://github.com/octo/alpha/commit/1234567",
+    "commit": { "message": "Fix typo", "author": null },
+    "author": null
+  }
+]

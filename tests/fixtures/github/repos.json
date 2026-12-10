@@ -1,0 +1,42 @@
+[
+  {
+    "full_name": "octo/alpha",
+    "description": "Alpha project",
+    "language": "TypeScript",
+    "private": false,
+    "fork": false,
+    "archived": false,
+    "stargazers_count": 7,
+    "license": { "spdx_id": "MIT", "name": "MIT License" },
+    "pushed_at": "2026-11-30T10:00:00Z",
+    "html_url": "https://github.com/octo/alpha",
+    "homepage": "https://alpha.example.com",
+    "topics": ["mcp", "node"],
+    "default_branch": "main",
+    "forks_count": 2,
+    "open_issues_count": 3,
+    "size": 1234,
+    "created_at": "2025-01-02T00:00:00Z",
+    "updated_at": "2026-11-30T10:00:00Z",
+    "owner": { "login": "octo", "id": 1, "avatar_url": "https://example.com/big-unused-field" },
+    "node_id": "unused-noise-field"
+  },
+  {
+    "full_name": "octo/secret-notes",
+    "description": null,
+    "language": null,
+    "private": true,
+    "fork": true,
+    "archived": true,
+    "stargazers_count": 0,
+    "license": null,
+    "pushed_at": null,
+    "html_url": "https://github.com/octo/secret-notes",
+    "default_branch": "master",
+    "forks_count": 0,
+    "open_issues_count": 0,
+    "size": 1,
+    "created_at": "2024-05-05T00:00:00Z",
+    "updated_at": "2024-05-06T00:00:00Z"
+  }
+]

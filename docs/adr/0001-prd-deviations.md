@@ -1,0 +1,20 @@
+# ADR 0001 — Agreed deviations from the PRD
+
+Status: accepted. Date: 2026-12-10.
+
+1. **Learning guide location.** `mcp-learning.md` lives in `proj\`, outside the repo, instead of `docs/LEARNING.md`, so it is fully separate from the code.
+2. **SQLite driver.** Built-in `node:sqlite` (verified working on Node 26) instead of a native add-on. Fall back to `better-sqlite3` only if it proves unstable.
+3. **DB foundation moves to Phase 3.** Connection, migration runner (`PRAGMA user_version`) and `projects` table arrive with local project registration, which needs persistence. Notes/ideas stay in Phase 4, evidence in Phase 5.
+4. **Extra tools.** `update_development_note` and `update_resume_evidence` added (non-destructive). No delete tools in V1.
+5. **Token handling.** `GITHUB_TOKEN` is read from a gitignored `.env`; MCP registration contains no secret.
+6. **Project registry.** Single `projects` table; `register_project` is an upsert keyed on resolved local path and GitHub `owner/repo` to avoid duplicates. No auto-discovery of parent folders.
+7. **`propose_resume_update`** returns grounded evidence plus guardrail instructions; the assistant writes the text. The server never edits resume files.
+8. **`.env` loading uses the `dotenv` package** (user decision, 2026-12-10), replacing Node's built-in `process.loadEnvFile()`. Always called with `quiet: true` so it never prints. It resolves the `.env` path from the module location, not the working directory.
+9. **Every caught error is logged to stderr** with context and stack via `logError()`, redacted of secrets. Tool results still carry only safe messages.
+10. **`list_repositories` defaults to 100** (user decision, 2026-12-10) and appends a "there may be more" note when a page is full.
+11. **Registration safety (Phase 3).** `register_project` refuses drive roots, the home folder or any folder containing it, Windows system folders and credential-store folders (`.ssh`, `.aws`, `.gnupg`, `.azure`, `.kube`). Stored project folders are re-validated on every use. `.env*` stays fully blocked inside projects, including `.env.example`.
+12. **Update tools are marked `destructiveHint: true`** (Phase 4). `update_development_note` and `update_project_idea` replace field values, so the honest MCP hint is destructive, even though no tool can delete rows. This refines item 4's "non-destructive" wording; save tools stay `destructiveHint: false`.
+13. **Database files are blocked inside projects** (Phase 4): `.db`, `.sqlite`, `.sqlite3`, `-wal`, `-shm`, `-journal`. The server's own database lives in a registered project folder and holds private notes.
+14. **`.log` files are blocked inside projects** (Phase 4 follow-up). Logs often contain tokens, headers and personal data. Added to the name-suffix blocklist, so reading, searching and tree listings all skip them.
+15. **Resume evidence rules** (Phase 5). Skills reuse the tag rules (lowercase, max 10, limited characters). `date_recorded` is the day the work happened, must be a real `YYYY-MM-DD` date and may not be in the future (one day of slack for timezones). `update_resume_evidence` is `destructiveHint: true` like the other update tools. `propose_resume_update` is read-only: it returns matching evidence plus fixed guardrail rules (use only the facts, invent no metrics, cite evidence ids, get the user's approval) and, with no evidence, tells the model not to write anything from guesswork. No tool writes a resume file.
+16. **Phase 6 hardening.** The server logs and exits on any uncaught exception or unhandled rejection (through the redacting logger) instead of using Node's raw crash output. `engines.node` is `>=22.13`, the first release where `node:sqlite` needs no flag. End-to-end tests do not call real GitHub: the in-process suite injects a fake `fetch`, and the child-process suite blanks `GITHUB_TOKEN` so it can never use the developer's real token. Static security-rule tests read `src/` and fail if a change adds stdout logging, process spawning, file writes or deletes, non-GET GitHub calls or non-GitHub hosts.
